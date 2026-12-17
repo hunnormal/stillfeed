@@ -61,7 +61,9 @@ Stillfeed is an independent project. It is not affiliated with, endorsed by or c
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+GNU General Public License v3.0, see [LICENSE](LICENSE). You may use, change and share Stillfeed freely; copies and changed versions must stay open source under the same license.
+
+Stillfeed is and stays free. If it helps you, a donation link will follow.
 
 ---
 
