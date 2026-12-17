@@ -41,8 +41,9 @@ enum InstagramRules {
         if parts.count == 2, parts[1] == "reels" {
             return URL(string: "https://www.instagram.com/\(parts[0])/")
         }
-        // Explore becomes the plain search page.
-        if path == "/explore/" || (path.hasPrefix("/explore/") && !path.hasPrefix("/explore/search/") && !path.hasPrefix("/explore/tags/") && !path.hasPrefix("/explore/locations/")) {
+        // Explore pages other than search become the plain search page.
+        // "/explore/" itself stays: the page script hides its grid, which is faster than a reload.
+        if path != "/explore/", path.hasPrefix("/explore/"), !path.hasPrefix("/explore/search/"), !path.hasPrefix("/explore/tags/"), !path.hasPrefix("/explore/locations/") {
             return URL(string: "https://www.instagram.com/explore/search/")
         }
         if settings.hideComments, path.hasSuffix("/comments/") {

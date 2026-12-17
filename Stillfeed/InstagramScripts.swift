@@ -41,6 +41,8 @@ enum InstagramScripts {
     html.sf-hide-feed.sf-home main article { display: none !important; }
     html.sf-dms-only a[href="/"], html.sf-dms-only a[href^="/?"], html.sf-dms-only a[href="/explore/"],
     html.sf-dms-only a[href="/explore/search/"] { display: none !important; }
+    html.sf-explore main a[href*="/p/"], html.sf-explore main a[href*="/reel/"] { display: none !important; }
+    .sf-nav { z-index: 2147483000 !important; }
     .sf-hidden { display: none !important; }
     """
 
@@ -66,8 +68,8 @@ enum InstagramScripts {
         if (p === '/reels/') return s.followingFeed ? '/?variant=following' : '/';
         var parts = p.split('/').filter(Boolean);
         if (parts.length === 2 && parts[1] === 'reels') return '/' + parts[0] + '/';
-        if (p === '/explore/' || (p.indexOf('/explore/') === 0 && p.indexOf('/explore/search/') !== 0 &&
-            p.indexOf('/explore/tags/') !== 0 && p.indexOf('/explore/locations/') !== 0)) return '/explore/search/';
+        if (p !== '/explore/' && p.indexOf('/explore/') === 0 && p.indexOf('/explore/search/') !== 0 &&
+            p.indexOf('/explore/tags/') !== 0 && p.indexOf('/explore/locations/') !== 0) return '/explore/search/';
         if (s.hideComments && /\\/comments\\/$/.test(p)) return p.replace(/comments\\/$/, '');
         if (s.followingFeed && p === '/' && q.indexOf('variant=following') === -1) return '/?variant=following';
         return null;
@@ -89,6 +91,7 @@ enum InstagramScripts {
         if (target) { location.replace(target); return; }
         lastPath = p;
         root.classList.toggle('sf-home', p === '/');
+        root.classList.toggle('sf-explore', p === '/explore/');
         schedule();
       }
       ['pushState', 'replaceState'].forEach(function (name) {
@@ -162,12 +165,32 @@ enum InstagramScripts {
         }
       }
 
+      // ---- The bottom bar: always on top, and no gap where Reels was ----
+      function fixNav() {
+        var nav = document.querySelector('.sf-nav');
+        if (nav && nav.isConnected) return;
+        var dm = document.querySelector('a[href^="/direct/"]');
+        for (var x = dm; x && x !== document.body; x = x.parentElement) {
+          if (getComputedStyle(x).position === 'fixed') { nav = x; break; }
+        }
+        if (!nav) return;
+        nav.classList.add('sf-nav');
+        nav.querySelectorAll('a[href*="/reels/"]').forEach(function (reels) {
+          var item = reels;
+          while (item.parentElement && item.parentElement !== nav && !item.parentElement.querySelector('a[href^="/direct/"]')) {
+            item = item.parentElement;
+          }
+          item.classList.add('sf-hidden');
+        });
+      }
+
       var pending = false;
       function schedule() {
         if (pending) return;
         pending = true;
         requestAnimationFrame(function () {
           pending = false;
+          fixNav();
           cleanArticles();
           cleanStories();
           watchPosts();
