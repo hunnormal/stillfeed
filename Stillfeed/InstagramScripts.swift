@@ -154,8 +154,11 @@ enum InstagramScripts {
         if (!counter || !root.classList.contains('sf-home')) return;
         var articles = document.querySelectorAll('main article:not([data-sf-counted])');
         for (var i = 0; i < articles.length; i++) {
-          articles[i].setAttribute('data-sf-counted', '1');
-          counter.observe(articles[i]);
+          var a = articles[i];
+          // Only real posts: a header with the author and a photo or video.
+          if (!a.querySelector('header') || !a.querySelector('img, video')) continue;
+          a.setAttribute('data-sf-counted', '1');
+          counter.observe(a);
         }
       }
 
