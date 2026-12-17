@@ -33,7 +33,7 @@ When Instagram changes its website, the rules may need an update. Fixes are welc
 You need a Mac with Xcode and a free Apple ID.
 
 1. Open `Stillfeed.xcodeproj` in Xcode.
-2. Select the **Stillfeed** target → **Signing & Capabilities** → choose your **Team** (your Apple ID; add it under Xcode → Settings → Accounts if needed). If the bundle identifier is taken, change `org.stillfeed.Stillfeed` to something of your own.
+2. Select the **Stillfeed** target → **Signing & Capabilities** → choose your **Team** (your Apple ID; add it under Xcode → Settings → Accounts if needed). If the bundle identifier is taken, change `io.github.hunnormal.stillfeed` to something of your own.
 3. Connect your iPhone, select it as the run destination and press **Run**.
 4. On the iPhone: Settings → General → VPN & Device Management → trust your developer certificate. Turn on Developer Mode if iOS asks.
 
