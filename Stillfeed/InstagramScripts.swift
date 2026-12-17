@@ -155,8 +155,8 @@ enum InstagramScripts {
         var articles = document.querySelectorAll('main article:not([data-sf-counted])');
         for (var i = 0; i < articles.length; i++) {
           var a = articles[i];
-          // Only real posts: a header with the author and a photo or video.
-          if (!a.querySelector('header') || !a.querySelector('img, video')) continue;
+          // Only real posts: they contain a photo or video.
+          if (!a.querySelector('img, video')) continue;
           a.setAttribute('data-sf-counted', '1');
           counter.observe(a);
         }
